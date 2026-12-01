@@ -6,7 +6,7 @@ branding:
   color: blue
 runs:
   using: docker
-  image: docker://ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+  image: docker://ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
   env:
     GITHUB_TOKEN: ${{ inputs.githubToken }}
     ARCHI_HTML_REPORT_ENABLED: ${{ inputs.archiHtmlReportEnabled }}

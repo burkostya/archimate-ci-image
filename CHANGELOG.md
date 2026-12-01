@@ -7,11 +7,9 @@ itself. For example `4.9.1-1.0.1`
 
 ## [Unreleased]
 
-## [5.10.0-1.0.7] - Unreleased
-
 ### Changed
 
-* Upgrade Archi to `5.10.0` and coArchi to `0.9.8`.
+* Upgrade Archi to `5.12.0` and coArchi to `1.0.0`.
 * Publish this fork to `ghcr.io/burkostya/archimate-ci-image` only.
 * Separate the Archi download release tag from the application version.
 * Run custom CLI commands with D-Bus and Xvfb, as report generation does.
@@ -103,8 +101,7 @@ itself. For example `4.9.1-1.0.1`
 <!-- Links -->
 [Archi]: https://github.com/archimatetool/archi "Archi: ArchiMate Modelling Tool"
 <!-- Version compare links -->
-[Unreleased]: https://github.com/burkostya/archimate-ci-image/compare/5.10.0-1.0.7...HEAD
-[5.10.0-1.0.7]: https://github.com/burkostya/archimate-ci-image/compare/5.7.0-1.0.6...5.10.0-1.0.7
+[Unreleased]: https://github.com/burkostya/archimate-ci-image/compare/5.7.0-1.0.6...HEAD
 [5.0.2-1.0.4]: https://github.com/WoozyMasta/archimate-ci-image/compare/4.9.2-1.0.3...5.0.2-1.0.4
 [4.9.2-1.0.3]: https://github.com/WoozyMasta/archimate-ci-image/compare/4.9.1-1.0.2...4.9.2-1.0.3
 [4.9.1-1.0.2]: https://github.com/WoozyMasta/archimate-ci-image/compare/4.9.1-1.0.1...4.9.1-1.0.2
