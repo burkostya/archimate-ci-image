@@ -41,16 +41,16 @@ for cloning.
 
 ## Container image
 
-This fork packages **Archi 5.10.0** and **coArchi 0.9.8** for `linux/amd64`.
+This fork packages **Archi 5.12.0** and **coArchi 1.0.0** for `linux/amd64`.
 It is maintained independently of [WoozyMasta/archimate-ci-image](https://github.com/WoozyMasta/archimate-ci-image).
 
 You can pull the image from GitHub Container Registry:
 
-* `ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7`
+* `ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8`
 
 And rootless image:
 
-* `ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7-rootless`
+* `ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8-rootless`
 
 ## Run Container
 
@@ -67,7 +67,7 @@ docker run --rm -ti \
   -e ARCHI_JASPER_REPORT_ENABLED=false \
   -e ARCHI_CSV_REPORT_ENABLED=true \
   -e ARCHI_EXPORT_MODEL_ENABLED=true \
-  ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+  ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
 ```
 
 An example with handling a local repository:
@@ -80,13 +80,13 @@ chmod o+rw ./report
 docker run --rm -ti \
   -v $(pwd):/archi/project \
   -v $(pwd)/report:/archi/report \
-  ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+  ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
 ```
 
 Working with the CLI directly:
 
 ```bash
-docker run --rm -ti ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7 --help
+docker run --rm -ti ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8 --help
 ```
 
 Example on how to write preferences:
@@ -188,7 +188,7 @@ jobs:
 
       - name: Deploy Archi report
         id: archi
-        uses: burkostya/archimate-ci-image@5.10.0-1.0.7
+        uses: burkostya/archimate-ci-image@5.12.0-1.0.8
         with:
           archiHtmlReportEnabled: true
           archiJasperReportEnabled: true
@@ -212,7 +212,7 @@ Add a configuration like this to your `./.gitlab-ci.yml` file:
 pages:
   stage: build
   image:
-    name: ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+    name: ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
     entrypoint: [""]
 
   script:
@@ -243,9 +243,9 @@ and all report paths are automatically set to `$CI_PROJECT_DIR/public`
 ## Build Container
 
 ```bash
-ARCHI_VERSION=5.10.0
-ARCHI_RELEASE_TAG=5.10
-COARCHI_VERSION=0.9.8
+ARCHI_VERSION=5.12.0
+ARCHI_RELEASE_TAG=5_12
+COARCHI_VERSION=1.0.0
 
 docker build \
   --tag "archimate-ci-image:$ARCHI_VERSION-dev" \
@@ -279,7 +279,7 @@ Rootless bind mounts must be writable by UID 1000 (or the UID selected at build)
 `action.yml`, `Dockerfile.rootless`, and the Archi version in `Dockerfile`:
 
 ```bash
-python3 scripts/check-release.py 5.10.0-1.0.7
+python3 scripts/check-release.py 5.12.0-1.0.8
 ```
 
 After merging a verified change, push the matching version tag to trigger the
@@ -310,7 +310,7 @@ podman run --rm -ti \
   -v $(pwd)/report:/archi/report \
   -e GIT_REPOSITORY=https://github.com/WoozyMasta/archimate-ci-image-example.git \
   -e ARCHI_JASPER_REPORT_ENABLED=false \
-  ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+  ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
 ```
 
 ---
@@ -325,7 +325,7 @@ docker run --rm -ti \
   -e GIT_REPOSITORY=https://github.com/WoozyMasta/archimate-ci-image-example.git
   --network=host
   --add-host="$(getent hosts gitlab.internal.tld | awk '{print $2 ":" $1}')"
-  ghcr.io/burkostya/archimate-ci-image:5.10.0-1.0.7
+  ghcr.io/burkostya/archimate-ci-image:5.12.0-1.0.8
 ```
 
 <!-- links -->

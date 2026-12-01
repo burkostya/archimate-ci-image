@@ -14,6 +14,11 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def build_version(name):
+    dockerfile = (ROOT / 'Dockerfile').read_text()
+    return re.search(rf'^ARG {name}=(\S+)$', dockerfile, re.M)[1]
+
+
 def check(condition, message):
     if not condition:
         raise AssertionError(message)
@@ -98,9 +103,16 @@ def main():
     help_text = (output / 'help.log').read_text()
     check('--modelrepository.loadModel' in help_text, 'coArchi CLI missing')
     check('--html.createReport' in help_text, 'HTML CLI missing')
-    runtime = subprocess.check_output(['docker', 'run', '--rm', '--entrypoint', 'sh', args.image, '-c',
-        'cat /opt/Archi/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info; find "$HOME/.archi/dropins" -name "*0.9.8*"'], text=True)
-    check('5.10.0' in runtime and '0.9.8' in runtime, 'Unexpected installed Archi/coArchi version')
+    archi_version = build_version('ARCHI_VERSION')
+    coarchi_version = build_version('COARCHI_VERSION')
+    runtime = subprocess.check_output([
+        'docker', 'run', '--rm', '--entrypoint', 'sh', args.image, '-ec',
+        'cat /opt/Archi/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info; '
+        'find "$HOME/.archi/dropins" -name "org.archicontribs.modelrepository.commandline_*"',
+    ], text=True)
+    check(f'com.archimatetool.editor,{archi_version}.' in runtime, 'Unexpected installed Archi version')
+    check(f'org.archicontribs.modelrepository.commandline_{coarchi_version}.' in runtime,
+          'Unexpected installed coArchi version')
     identity = subprocess.check_output(['docker', 'run', '--rm', '--entrypoint', 'id', args.image, '-u'], text=True).strip()
     check(identity != '0' if args.rootless else identity == '0', 'Wrong container UID')
     default = run('defaults')

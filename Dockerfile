@@ -37,8 +37,8 @@ RUN set -eux; \
 ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 
 FROM base AS archi
-ARG ARCHI_VERSION=5.10.0
-ARG ARCHI_RELEASE_TAG=5.10
+ARG ARCHI_VERSION=5.12.0
+ARG ARCHI_RELEASE_TAG=5_12
 
 # Download & extract Archimate tool
 RUN set -eux; \
@@ -50,7 +50,7 @@ RUN set -eux; \
     mkdir -p /root/.archi/dropins /archi/report /archi/project
 
 FROM archi AS coarchi
-ARG COARCHI_VERSION=0.9.8
+ARG COARCHI_VERSION=1.0.0
 
 # Download & extract Archimate coArchi plugin
 RUN set -eux; \
